@@ -1,10 +1,14 @@
 import { Queue } from "bullmq";
 import "dotenv";
+import { Redis } from "ioredis";
 
 export const redisConnection = {
   host: process.env.REDIS_HOST || "localhost",
-  port: Number(process.env.PORT) || 6379,
+  port: Number(process.env.REDIS_PORT) || 6379,
 };
+
+export const redisClient = new Redis(redisConnection);
+
 export interface WebHookJobData {
   eventId: string;
   endpointId: string;

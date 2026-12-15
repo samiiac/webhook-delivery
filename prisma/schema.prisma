@@ -22,6 +22,7 @@ model Endpoint {
   secret   String
   subscribedTo String[]
   isActive     Boolean
+  createdAt    DateTime   @default(now())
   eventLogs    EventLog[]
 }
 
@@ -40,8 +41,11 @@ model EventLog {
   statusCode   Int
   status       HookDeliveryStatus
   responseTime Int
-  Attempt      Int
+  attempt      Int
   error        String?
+  createdAt    DateTime   @default(now())
   event        Event              @relation(fields: [eventId], references: [id], onDelete: Cascade)
   endpoint     Endpoint           @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+
+  @@index([endpointId,createdAt])
 }
