@@ -61,7 +61,10 @@ export const eventController = {
     if (!exists) {
        return res.status(404).json({message:"Endpoint not found"})
     }
-
+   
+    if(!exists.isActive){
+      return res.status(400).json({message:"Endpoint is currently disabled."})
+    }
     const { id } = eventIdParamsSchema.parse(req.params);
     const event = await eventRepo.findEvent(id);
 
@@ -75,5 +78,6 @@ export const eventController = {
       payload: event.payload as Record<string, unknown>,
       secret: exists.secret,
     });
+    return res.status(202).json({message:"Event retried"})
   },
 };
